@@ -14,14 +14,18 @@ repeat forever
 
     log "[WILD] Running in a circle"
     repeat 80
-        hold CPAD_RIGHT
-        release CPAD_RIGHT
-        hold CPAD_DOWN
-        release CPAD_DOWN
-        hold CPAD_LEFT
-        release CPAD_LEFT
-        hold CPAD_UP
-        release CPAD_UP
+        hold CPAD_GENTLE_RIGHT
+        delay 20ms
+        release CPAD_GENTLE_RIGHT
+        hold CPAD_GENTLE_DOWN
+        delay 20ms
+        release CPAD_GENTLE_DOWN
+        hold CPAD_GENTLE_LEFT
+        delay 20ms
+        release CPAD_GENTLE_LEFT
+        hold CPAD_GENTLE_UP
+        delay 20ms
+        release CPAD_GENTLE_UP
     end
     release_all
 

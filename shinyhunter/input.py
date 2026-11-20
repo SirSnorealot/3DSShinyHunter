@@ -42,13 +42,17 @@ BUTTONS = {
 }
 
 # Circle pad axes are 12-bit with 0x7FF as neutral; the packet field is
-# (y << 12) | x.  Values below are full tilt on one axis.
+# (y << 12) | x.  CPAD_GENTLE_* values reduce movement strength.
 CPAD_AXIS_NEUTRAL = 0x7FF
 CPAD_BUTTONS = {
     "CPAD_RIGHT": (0xFFF, CPAD_AXIS_NEUTRAL),
     "CPAD_LEFT": (0x000, CPAD_AXIS_NEUTRAL),
     "CPAD_UP": (CPAD_AXIS_NEUTRAL, 0xFFF),
     "CPAD_DOWN": (CPAD_AXIS_NEUTRAL, 0x000),
+    "CPAD_GENTLE_RIGHT": (0xE00, CPAD_AXIS_NEUTRAL),
+    "CPAD_GENTLE_LEFT": (0x200, CPAD_AXIS_NEUTRAL),
+    "CPAD_GENTLE_UP": (CPAD_AXIS_NEUTRAL, 0xE00),
+    "CPAD_GENTLE_DOWN": (CPAD_AXIS_NEUTRAL, 0x200),
 }
 
 
