@@ -1,19 +1,19 @@
-# Fast wild encounter hunt for Pokémon Ultra Sun.
-# Runs in a tight circle with the circle pad until a wild battle starts,
+# Wild encounter hunt for Pokémon Ultra Sun and Ultra Moon.
+# Runs in a circle with the circle pad until a wild battle starts,
 # checks the opponent, and runs from non-shinies.
 
-#logfile "logs/wild_encounter_fast.txt"
+#logfile "logs/wild_encounter.txt"
 set encounters 0
 
-log "[WILD] Fast hunt started"
+log "[WILD] Hunt started"
 
 repeat forever
 
     inc encounters
     log "[WILD] ===== Encounter attempt #{encounters} ====="
 
-    log "[WILD] Running in a tighter circle"
-    repeat 87
+    log "[WILD] Running in a circle"
+    repeat 80
         hold CPAD_GENTLE_RIGHT
         delay 20ms
         release CPAD_GENTLE_RIGHT
@@ -30,7 +30,7 @@ repeat forever
     release_all
 
     log "[WILD] Waiting for battle intro to finish"
-    delay 7s
+    delay 14s
 
     log "[WILD] Checking opponent for encounter #{encounters}"
     if shiny opponent
@@ -49,6 +49,12 @@ repeat forever
     delay 500ms
     press A
     delay 6s
+
+    log "[WILD] Battle over, pressing A"
+    press A
+    delay 3s
+    press A
+    delay 3s
 
     log "[WILD] Ready for next encounter"
 

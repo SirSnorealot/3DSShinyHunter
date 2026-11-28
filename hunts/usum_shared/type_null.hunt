@@ -1,4 +1,4 @@
-# Type: Null restart hunt for Pokémon Ultra Sun.
+# Type: Null restart hunt for Pokémon Ultra Sun and Ultra Moon.
 
 #logfile "logs/type_null.txt"
 set encounters 0

@@ -64,13 +64,13 @@ Then run a hunt from the project root, replacing the IP with your 3DS address.
 Ultra Sun example:
 
 ```powershell
-python run_hunt.py 192.168.1.50 games/ultra_sun.json hunts/ultra_sun/partner_cap_pikachu.hunt
+python run_hunt.py 192.168.1.50 games/ultra_sun.json hunts/usum_shared/partner_cap_pikachu.hunt
 ```
 
 Ultra Moon example:
 
 ```powershell
-python run_hunt.py 192.168.1.50 games/ultra_moon.json hunts/ultra_moon/partner_cap_pikachu.hunt
+python run_hunt.py 192.168.1.50 games/ultra_moon.json hunts/usum_shared/partner_cap_pikachu.hunt
 ```
 
 Use `Ctrl+C` as an emergency stop.
@@ -82,6 +82,8 @@ Hunts are plain-text `.hunt` files and are normally organized by game:
 ```text
 hunts/<game_id>/
 ```
+
+Hunts that work unchanged on both Ultra Sun and Ultra Moon live in `hunts/usum_shared/`; run them with either game profile. `hunts/ultra_sun/` and `hunts/ultra_moon/` hold only the hunts whose steps differ between versions.
 
 They support button presses, delays, loops, variables, logging, soft resets, party shiny checks, and wild/opponent shiny checks. The complete language and runner reference is in **[COMMANDS.md](COMMANDS.md)**.
 
