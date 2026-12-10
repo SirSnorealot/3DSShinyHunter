@@ -1,0 +1,61 @@
+# Nihilego restart hunt for Pokémon Ultra Sun and Ultra Moon.
+# Based on hunts/usum_shared/wormhole_legendary.hunt, but starts the battle by
+# pressing A instead of walking up. Save directly in front of Nihilego, facing
+# it. The player presses A, the battle starts, the opponent is checked, and the
+# game is restarted for non-shinies.
+
+#logfile "logs/nihilego.txt"
+set encounters 0
+
+log "[NIHILEGO] Hunt started"
+
+repeat forever
+
+    inc encounters
+    log "[NIHILEGO] ===== Encounter #{encounters} ====="
+
+    log "[NIHILEGO] Pressing A to interact with Nihilego"
+    press A
+    delay 3s
+    release_all
+
+    log "[NIHILEGO] Waiting for battle intro to finish"
+    delay 20s
+
+    log "[NIHILEGO] Checking opponent for encounter #{encounters}"
+    if shiny opponent
+        log "[NIHILEGO] SHINY FOUND on encounter #{encounters}"
+        break
+    else
+        log "[NIHILEGO] Encounter #{encounters} is not shiny"
+    end
+
+    log "[NIHILEGO] Beginning plugin-safe game restart after encounter #{encounters}"
+    restart_game 10s 30s
+    log "[NIHILEGO] Full title relaunch complete; new plugin instance is ready"
+
+    log "[NIHILEGO] Post-restart step 1: press A"
+    delay 5s
+    press A
+    delay 5s
+
+    log "[NIHILEGO] Post-restart step 2: press A"
+    delay 5s
+    press A
+    delay 5s
+
+    log "[NIHILEGO] Ready for next encounter"
+
+end
+
+release_all
+log "[NIHILEGO]"
+log "[NIHILEGO]           *"
+log "[NIHILEGO]          ***"
+log "[NIHILEGO]     *************"
+log "[NIHILEGO]   ***  SHINY  ***"
+log "[NIHILEGO]     *************"
+log "[NIHILEGO]          ***"
+log "[NIHILEGO]           *"
+log "[NIHILEGO]"
+log "[NIHILEGO] Hunt stopped. Encounters: {encounters}"
