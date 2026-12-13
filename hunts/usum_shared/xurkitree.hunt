@@ -1,0 +1,61 @@
+# Xurkitree restart hunt for Pokémon Ultra Sun and Ultra Moon.
+# Based on hunts/usum_shared/wormhole_legendary.hunt, but starts the battle by
+# pressing A instead of walking up. Save directly in front of Xurkitree, facing
+# it. The player presses A, the battle starts, the opponent is checked, and the
+# game is restarted for non-shinies.
+
+#logfile "logs/xurkitree.txt"
+set encounters 0
+
+log "[XURKITREE] Hunt started"
+
+repeat forever
+
+    inc encounters
+    log "[XURKITREE] ===== Encounter #{encounters} ====="
+
+    log "[XURKITREE] Pressing A to interact with Xurkitree"
+    press A
+    delay 3s
+    release_all
+
+    log "[XURKITREE] Waiting for battle intro to finish"
+    delay 20s
+
+    log "[XURKITREE] Checking opponent for encounter #{encounters}"
+    if shiny opponent
+        log "[XURKITREE] SHINY FOUND on encounter #{encounters}"
+        break
+    else
+        log "[XURKITREE] Encounter #{encounters} is not shiny"
+    end
+
+    log "[XURKITREE] Beginning plugin-safe game restart after encounter #{encounters}"
+    restart_game 10s 30s
+    log "[XURKITREE] Full title relaunch complete; new plugin instance is ready"
+
+    log "[XURKITREE] Post-restart step 1: press A"
+    delay 5s
+    press A
+    delay 5s
+
+    log "[XURKITREE] Post-restart step 2: press A"
+    delay 5s
+    press A
+    delay 5s
+
+    log "[XURKITREE] Ready for next encounter"
+
+end
+
+release_all
+log "[XURKITREE]"
+log "[XURKITREE]           *"
+log "[XURKITREE]          ***"
+log "[XURKITREE]     *************"
+log "[XURKITREE]   ***  SHINY  ***"
+log "[XURKITREE]     *************"
+log "[XURKITREE]          ***"
+log "[XURKITREE]           *"
+log "[XURKITREE]"
+log "[XURKITREE] Hunt stopped. Encounters: {encounters}"
